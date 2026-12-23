@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Generator</title>
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<section id="work">
+  <div id="abName" data-t="01 – Монтажна область 1|01 – Artboard 1"></div>
+  <div id="stage"></div>
+</section>
+
+<aside id="panel">
+  <div class="top">
+    <div class="seg" id="tabs">
+      <button data-v="grids" data-t="Сітки|Grids"></button>
+      <button data-v="artboards" data-t="Монтажні області|Artboards"></button>
+    </div>
+    <div class="sub">
+      <div class="chips" id="filter">
+        <button data-v="all" data-t="Усі сітки|All grids"></button>
+        <button data-v="custom" data-t="Мої|Custom"></button>
+      </div>
+      <div class="dims" id="dims"></div>
+    </div>
+  </div>
+  <div id="gallery"></div>
+  <div id="settings"></div>
+  <footer>
+    <div class="status-row">
+      <div id="status" role="status"></div>
+      <label class="check" data-title="Перебудовувати після кожної зміни|Rebuild after every change"><input type="checkbox" id="live"><span data-t="Перегляд|Preview"></span></label>
+    </div>
+    <div class="pen" id="pen"></div>
+    <div class="actions">
+      <button id="clear" data-t="Очистити|Clear"></button>
+      <button id="svg" data-title="Завантажити сітку як SVG|Download the grid as SVG">SVG</button>
+      <button id="apply" class="primary" data-t="Застосувати|Apply"></button>
+    </div>
+    <div class="credit">
+      <span>Developed by <a id="author" href="https://sparklingman.com" target="_blank" rel="noopener">sparklingman</a></span>
+      <div class="seg lang" id="lang"><button data-v="uk">UA</button><button data-v="en">EN</button></div>
+    </div>
+  </footer>
+</aside>
+
+<script src="js/cep.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

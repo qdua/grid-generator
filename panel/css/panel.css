@@ -1,0 +1,180 @@
+/* Токени й контроли взяті з панелі Metal Style Generator */
+:root {
+  --bg:#535353; --fg:#ececec; --fg-dim:#c2c2c2; --ctrl:#5f5f5f; --ctrl-hover:#696969;
+  --border:#414141; --line:#474747; --work:#6a6a6a;
+  --tile:#4a4a4a; --tile-hover:#505050; --tile-on:#6a4658; --icon:#f2f2f2; --link:#ff9fcb;
+  --accent:#ff5ca8; --accent-hi:#ff7dba; --accent-lo:#e23d8c; --accent-edge:#b8286c;
+  --radius:8px; --radius-sm:6px; --error:#ffb0a4; --ok:#b5e696; --label-w:80px;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; }
+body {
+  display:grid; grid-template-columns:minmax(0,1fr) 340px; background:var(--work); color:var(--fg);
+  font:12px/1.35 -apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; user-select:none; -webkit-user-select:none;
+}
+/* Робоча область: імітація документа Illustrator */
+#work { min-width:0; min-height:0; display:flex; flex-direction:column; padding:20px 28px 24px; }
+#abName { margin-bottom:6px; }
+#stage { flex:1; min-height:0; }
+#stage svg { width:100%; height:100%; display:block; overflow:visible; }
+
+/* Панель */
+#panel { background:var(--bg); border-left:1px solid var(--border); display:flex; flex-direction:column; min-height:0; }
+.top { padding:12px 12px 8px; }
+.seg { display:flex; }
+.seg button { flex:1; min-width:0; border-radius:0; margin-left:-1px; padding:0 6px; }
+.seg button:first-child { border-radius:var(--radius) 0 0 var(--radius); margin-left:0; }
+.seg button:last-child { border-radius:0 var(--radius) var(--radius) 0; }
+.seg button.active, button.primary {
+  background:linear-gradient(#e0408e,#c92c78); color:#fff; border-color:var(--accent-edge); position:relative;
+}
+.seg button.active { font-weight:600; }
+button.primary { font-weight:600; }
+button.primary:hover:not(:disabled) { background:linear-gradient(#e94e9a,#d23482); }
+.sub { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+.chips { display:flex; }
+.chips button { border:0; background:none; padding:0 0 2px; height:22px; border-radius:0; color:var(--fg-dim); border-bottom:2px solid transparent; }
+.chips button:hover:not(:disabled) { background:none; color:var(--fg); }
+.chips button.active { color:var(--fg); border-color:var(--accent); font-weight:600; }
+.dims { color:var(--fg-dim); font-size:11px; font-variant-numeric:tabular-nums; }
+
+button {
+  height:26px; padding:0 12px; background:var(--ctrl); color:var(--fg); border:1px solid var(--border);
+  border-radius:var(--radius); font:inherit; cursor:pointer; transition:background .12s,border-color .12s;
+}
+button:hover:not(:disabled) { background:var(--ctrl-hover); }
+button:disabled { opacity:.45; cursor:default; }
+:focus-visible { outline:2px solid var(--accent-hi); outline-offset:1px; }
+
+#gallery { flex:1; min-height:140px; overflow-y:auto; padding:2px 12px 12px; border-bottom:1px solid var(--line); }
+.tiles { display:grid; grid-template-columns:1fr 1fr; grid-gap:8px; }
+.tile { position:relative; }
+.tile > button:first-child {
+  width:100%; height:78px; padding:8px 4px 6px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  background:var(--tile);
+}
+.tile > button:first-child:hover { border-color:#a5a5a5; background:var(--tile-hover); }
+.tile.active > button:first-child { border-color:var(--accent); background:var(--tile-on); }
+.tile svg { width:60px; height:40px; stroke:var(--icon); fill:none; stroke-width:1; overflow:visible; }
+.tile span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tile .del { position:absolute; top:4px; right:4px; width:22px; height:22px; padding:0; border-radius:var(--radius-sm); }
+.empty { color:var(--fg-dim); padding:18px 8px; line-height:1.5; }
+
+#settings { flex:0 1 auto; min-height:0; max-height:48%; overflow-y:auto; padding:10px 12px 8px; }
+.head { display:flex; align-items:center; margin-bottom:8px; }
+.head h2 { font-size:13px; margin:0; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.head button { height:22px; padding:0 8px; font-size:11px; border-radius:var(--radius-sm); }
+.head .eye { width:28px; padding:0; display:grid; place-items:center; }
+.eye svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.eye[aria-pressed=false] { opacity:.6; }
+.eye[aria-pressed=true] .slash { display:none; }
+
+.params { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-gap:8px; }
+.params label > span { display:block; color:var(--fg-dim); font-size:11px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+input[type=text],input[type=number],select {
+  width:100%; min-width:0; height:24px; padding:0 6px; background:var(--ctrl); color:var(--fg);
+  border:1px solid var(--border); border-radius:var(--radius-sm); font:inherit; user-select:text; -webkit-user-select:text;
+}
+select { padding-right:2px; }
+option { background:var(--ctrl); color:var(--fg); }
+input[type=color] { width:34px; height:24px; padding:1px; background:var(--ctrl); border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; }
+.hint { color:var(--fg-dim); font-size:11px; margin:6px 0 0; }
+.checks { display:grid; grid-gap:8px; margin-top:12px; }
+.check { display:inline-flex; align-items:center; cursor:pointer; }
+.check input {
+  -webkit-appearance:none; appearance:none; flex:none; width:13px; height:13px; margin:0; border:1px solid var(--border); border-radius:3px;
+  background:var(--ctrl) center/11px no-repeat; cursor:pointer;
+}
+.check input:checked {
+  border-color:var(--accent-edge); background-color:#d2307f;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.8 2.8L10 3.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+}
+.inline { display:flex; align-items:center; padding-left:19px; }
+.inline input[type=number] { width:64px; }
+details { border-top:1px solid var(--line); margin-top:10px; padding-top:6px; }
+summary { cursor:pointer; font-weight:600; padding:2px 0; }
+.save { display:flex; margin-top:6px; }
+.save button { flex:none; }
+
+.bento { margin-top:10px; background:#454545; border:1px solid var(--border); border-radius:var(--radius); padding:10px; text-align:center; }
+.bento svg { height:120px; max-width:100%; }
+.bento g { cursor:pointer; }
+.bento rect { fill:#5a5a5a; stroke:var(--accent-hi); stroke-width:6; }
+.bento g:hover rect { fill:#6d6d6d; }
+.bento g.locked rect { fill:#b8286c; }
+.bento g path { fill:none; stroke:#fff; stroke-width:9; }
+.two { display:grid; grid-template-columns:1fr 1fr; grid-gap:8px; margin-top:8px; }
+
+.fit { margin-top:8px; }
+.fit button { width:100%; height:24px; }
+.ready { display:block; margin-top:10px; }
+.ready > span, .web-edit label > span { display:block; color:var(--fg-dim); font-size:11px; margin-bottom:3px; white-space:nowrap; }
+.web { padding:6px; }
+.web svg { display:block; width:100%; height:auto; max-height:240px; }
+.web text { fill:#fff; font-size:23px; text-anchor:middle; dominant-baseline:central; pointer-events:none; paint-order:stroke; stroke:#5a5a5a; stroke-width:10; stroke-linejoin:round; }
+.web g.locked text { stroke:#b8286c; }
+.web rect { stroke-width:3; }
+.web-edit { display:flex; align-items:flex-end; margin-top:8px; }
+.web-edit label { flex:1; min-width:0; }
+.web-edit button { height:24px; padding:0 8px; }
+.web-add { display:flex; flex-wrap:wrap; margin:7px -3px 0; }
+.web-add button { margin:3px; flex:1 1 auto; height:24px; padding:0 8px; font-size:11px; background:transparent; border-style:dashed; }
+
+.abform { display:grid; grid-template-columns:1fr 1fr auto; grid-gap:8px; align-items:end; margin-top:12px; }
+.abform label > span { display:block; color:var(--fg-dim); font-size:11px; margin-bottom:3px; }
+
+footer { border-top:1px solid var(--line); padding:8px 12px 10px; }
+.status-row { display:flex; align-items:center; margin-bottom:8px; }
+#status { flex:1; min-width:0; font-size:11px; color:var(--ok); }
+#status.error { color:var(--error); }
+#status.idle { color:var(--fg-dim); }
+.pen { display:flex; flex-wrap:wrap; align-items:center; margin:0 -3px 5px; }
+.pen > * { margin:0 3px 3px; }
+.pen input[type=text] { width:66px; flex:none; }
+.pen input[type=number] { width:50px; flex:none; }
+.pen button { flex:1 1 112px; min-width:0; padding:0 6px; }
+.actions { display:flex; }
+.actions .primary { flex:1; }
+.credit { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:11px; color:var(--fg-dim); }
+.credit a { color:var(--link); font-weight:600; text-decoration:none; }
+.credit a:hover { text-decoration:underline; }
+.lang button { height:20px; padding:0 9px; font-size:10px; font-weight:600; flex:none; }
+.hidden { display:none !important; }
+
+@media (max-width:720px) {
+  body { grid-template-columns:minmax(0,1fr); grid-template-rows:46vh auto; height:auto; }
+  #work { padding:12px 16px; } #gallery { max-height:300px; } #settings { max-height:none; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* Відступи замість flex gap: його немає в Illustrator 2019-2021 */
+.sub > * + * { margin-left:8px; }
+.chips > * + * { margin-left:12px; }
+.head > * + * { margin-left:6px; }
+.check > * + * { margin-left:6px; }
+.inline > * + * { margin-left:8px; }
+.save > * + * { margin-left:6px; }
+.web-edit > * + * { margin-left:6px; }
+.status-row > * + * { margin-left:8px; }
+.actions > * + * { margin-left:6px; }
+
+/* Однакові смуги прокрутки на macOS і Windows */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(128,128,128,.55); border-radius:5px; border:2px solid transparent; background-clip:padding-box; }
+
+/* ---------- Усередині Illustrator ---------- */
+body.cep { display:block; background:var(--bg); overflow:hidden; }
+body.cep #work { display:none; }
+body.cep #panel { height:100vh; border-left:0; }
+body.cep #gallery { max-height:none; }
+body.cep #settings { max-height:48%; }
+#settings.tall, body.cep #settings.tall { max-height:66%; }
+#status.busy { color:var(--fg-dim); }
+
+/* Світла тема Illustrator */
+body.light {
+  --fg:#1f1f1f; --fg-dim:#505050; --ctrl:#ffffff; --ctrl-hover:#f0f0f0; --border:#a8a8a8; --line:#c4c4c4;
+  --tile:#f4f4f4; --tile-hover:#ffffff; --tile-on:#ffd9ea; --icon:#333333; --link:#b3206a;
+  --error:#a11c0c; --ok:#24600f; color:var(--fg);
+}
