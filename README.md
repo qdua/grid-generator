@@ -1,4 +1,4 @@
-# Grid Generator
+# Grid Generator for Illustrator
 
 Панель для **Adobe Illustrator** (CC 2019 і новіші), яка одним кліком будує сітку на активній монтажній області: 40 типів, від колонок, бенто й веб-макета до золотої спіралі та друкарських фальців.
 
@@ -94,7 +94,7 @@
 
 ## English
 
-A panel for **Adobe Illustrator** (CC 2019 and later) that builds a grid on the active artboard in one click: 40 types, from columns, bento and web layouts to golden spirals, book covers, box dielines and print folds. The interface is in English and Ukrainian.
+**Grid Generator for Illustrator** is a panel for **Adobe Illustrator** (CC 2019 and later) that builds a grid on the active artboard in one click: 40 types, from columns, bento and web layouts to golden spirals, book covers, box dielines and print folds. The interface is in English and Ukrainian.
 
 **Features.** Live preview, guides or real strokes, two grids at once, saved custom grids, SVG export, artboard presets, safe zones for social media, automatic book spine width, light and dark themes. See the [screenshots](#приклади).
 
